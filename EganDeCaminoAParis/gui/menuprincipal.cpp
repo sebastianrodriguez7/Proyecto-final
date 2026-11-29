@@ -1,6 +1,7 @@
 #include "menuprincipal.h"
 #include <QComboBox>
 #include <QLabel>
+#include <QPixmap>
 #include <QPushButton>
 #include <QStringList>
 #include <QVBoxLayout>
@@ -12,7 +13,7 @@ MenuPrincipal::MenuPrincipal(QWidget *parent)
     setObjectName("menu");
     setAttribute(Qt::WA_StyledBackground, true);
     setStyleSheet(
-        "#menu { background-color: #14213d; }"
+        "#menu { border-image: url(:/sprites/fondo.png) 0 0 0 0 stretch stretch; }"
         "QLabel { color: white; font-size: 18px; }"
         "QLabel#titulo { color: #fcd116; font-size: 48px; font-weight: bold; }"
         "QLabel#subtitulo { color: #9fb3d9; font-size: 20px; }"
@@ -55,6 +56,15 @@ MenuPrincipal::MenuPrincipal(QWidget *parent)
     controles->setObjectName("controles");
     controles->setAlignment(Qt::AlignCenter);
 
+    QLabel *imagenMenu = new QLabel(this);
+    imagenMenu->setObjectName("imagenMenu");
+    QPixmap pix(QStringLiteral(":/sprites/fondo.png"));
+    if (!pix.isNull()) {
+        imagenMenu->setPixmap(
+            pix.scaled(220, 140, Qt::KeepAspectRatio, Qt::SmoothTransformation)
+            );
+    }
+    imagenMenu->setAlignment(Qt::AlignCenter);
     disposicion->addStretch();
     disposicion->addWidget(titulo);
     disposicion->addWidget(subtitulo);

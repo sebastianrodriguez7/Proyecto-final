@@ -5,6 +5,7 @@
 #include "estrategiadificultad.h"
 
 class QComboBox;
+class QLabel;
 
 class MenuPrincipal : public QWidget
 {
@@ -23,6 +24,7 @@ private slots:
 
 private:
     QComboBox *selectorDificultad;
+    QLabel *imagenMenuLabel = nullptr;
 };
 
 #endif // MENUPRINCIPAL_H
