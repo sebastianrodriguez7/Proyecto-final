@@ -34,9 +34,9 @@ int EstrategiaDificultad::carrilVecino(int carril, int numCarriles, std::mt19937
 
 std::string EstrategiaFacil::nombre() const { return "Facil"; }
 double EstrategiaFacil::tiempoAvisoGranizo() const { return 2.0; }
-int EstrategiaFacil::granizosPorLluvia() const { return 2; }
+int EstrategiaFacil::granizosPorLluvia() const { return 3; }
 double EstrategiaFacil::velocidadRoca() const { return 4.0; }
-int EstrategiaFacil::rocasEnDerrumbe() const { return 2; }
+int EstrategiaFacil::rocasEnDerrumbe() const { return 4; }
 double EstrategiaFacil::multiplicadorConsumo() const { return 0.8; }
 
 int EstrategiaFacil::elegirCarril(const Egan &, int numCarriles, int, std::mt19937 &gen) const
@@ -47,23 +47,23 @@ int EstrategiaFacil::elegirCarril(const Egan &, int numCarriles, int, std::mt199
 
 std::string EstrategiaNormal::nombre() const { return "Normal"; }
 double EstrategiaNormal::tiempoAvisoGranizo() const { return 1.5; }
-int EstrategiaNormal::granizosPorLluvia() const { return 3; }
+int EstrategiaNormal::granizosPorLluvia() const { return 4; }
 double EstrategiaNormal::velocidadRoca() const { return 5.0; }
-int EstrategiaNormal::rocasEnDerrumbe() const { return 3; }
+int EstrategiaNormal::rocasEnDerrumbe() const { return 6; }
 double EstrategiaNormal::multiplicadorConsumo() const { return 1.0; }
 
 int EstrategiaNormal::elegirCarril(const Egan &egan, int numCarriles, int indice, std::mt19937 &gen) const
 {
     if (indice == 0)
-        return egan.getCarril();          // el primero apunta a Egan
+        return egan.getCarril();
     return carrilAleatorio(numCarriles, gen);
 }
 
 std::string EstrategiaDificil::nombre() const { return "Dificil"; }
 double EstrategiaDificil::tiempoAvisoGranizo() const { return 1.0; }
-int EstrategiaDificil::granizosPorLluvia() const { return 4; }
+int EstrategiaDificil::granizosPorLluvia() const { return 6; }
 double EstrategiaDificil::velocidadRoca() const { return 6.5; }
-int EstrategiaDificil::rocasEnDerrumbe() const { return 4; }
+int EstrategiaDificil::rocasEnDerrumbe() const { return 8; }
 double EstrategiaDificil::multiplicadorConsumo() const { return 1.2; }
 
 int EstrategiaDificil::elegirCarril(const Egan &egan, int numCarriles, int indice, std::mt19937 &gen) const

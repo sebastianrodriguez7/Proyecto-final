@@ -19,10 +19,9 @@ public:
     static constexpr double TIEMPO_LIMITE = 120.0;
     static constexpr double HOLGURA_ESTRELLA = 20.0;
     static constexpr int GOLPES_MAX_ESTRELLA = 2;
-    static constexpr double TIEMPO_DERRUMBE = 60.0;
     static constexpr double INTERVALO_GRANIZO = 0.7;
     static constexpr double DISTANCIA_DERRUMBE = 25.0;
-    static constexpr double SEPARACION_ROCAS = 8.0;
+    static constexpr double SEPARACION_ROCAS = 6.0;
     static constexpr double DISTANCIA_DESCARTE = 6.0;
 
     explicit LogicaNivel1(Dificultad dificultad, unsigned semilla = std::random_device{}());
@@ -76,7 +75,8 @@ private:
     int granizosPendientes;
     double temporizadorGranizo;
     int indiceGranizo;
-    bool derrumbeHecho;
+    std::vector<double> tiemposDerrumbe;
+    std::size_t siguienteDerrumbe;
 };
 
 #endif // LOGICANIVEL1_H

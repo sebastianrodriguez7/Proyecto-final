@@ -13,12 +13,13 @@ LogicaNivel1::LogicaNivel1(Dificultad dificultad, unsigned semilla)
     estado(EstadoNivel::JUGANDO),
     tiempo(0),
     tiempoFinal(0),
-    tiemposLluvia{20.0, 45.0, 70.0, 95.0},
+    tiemposLluvia{15.0, 30.0, 45.0, 60.0, 75.0, 90.0, 105.0},
     siguienteLluvia(0),
     granizosPendientes(0),
     temporizadorGranizo(0),
     indiceGranizo(0),
-    derrumbeHecho(false)
+    tiemposDerrumbe{40.0, 70.0, 95.0},
+    siguienteDerrumbe(0)
 {
     egan.setMultiplicadorConsumo(estrategia->multiplicadorConsumo());
     construirTerreno();
@@ -41,7 +42,6 @@ void LogicaNivel1::construirTerreno()
 
 void LogicaNivel1::construirColeccionables()
 {
-    // posición en la carretera, carril
     const double xBidones[] = {30, 70, 110, 150, 190, 230};
     const int carrilesBidones[] = {1, 3, 2, 1, 3, 2};
     for (int i = 0; i < 6; ++i)
@@ -83,9 +83,9 @@ void LogicaNivel1::programarEventos()
         indiceGranizo = 0;
         ++siguienteLluvia;
     }
-    if (!derrumbeHecho && tiempo >= TIEMPO_DERRUMBE) {
+    if (siguienteDerrumbe < tiemposDerrumbe.size() && tiempo >= tiemposDerrumbe[siguienteDerrumbe]) {
         lanzarDerrumbe();
-        derrumbeHecho = true;
+        ++siguienteDerrumbe;
     }
 }
 
