@@ -1,17 +1,5 @@
 <RCC>
     <qresource prefix="/">
-        <file>sprites/aficionado.png</file>
-        <file>sprites/bidon.png</file>
-        <file>sprites/egan_defensor.png</file>
-        <file>sprites/egan_nivel1.png</file>
-        <file>sprites/egan_nivel1_fuerte.png</file>
-        <file>sprites/egan_nivel1_pajara.png</file>
-        <file>sprites/granizo.png</file>
-        <file>sprites/guitarra.png</file>
-        <file>sprites/rival_gregario.png</file>
-        <file>sprites/rival_normal.png</file>
-        <file>sprites/rival_veloz.png</file>
-        <file>sprites/roca.png</file>
         <file>audio/aficionado.wav</file>
         <file>audio/bidon.wav</file>
         <file>audio/derrota.wav</file>
@@ -28,5 +16,18 @@
         <file>audio/salto.wav</file>
         <file>audio/victoria.wav</file>
         <file>audio/vida_perdida.wav</file>
+        <file>sprites/egan_nivel1.png</file>
+        <file>sprites/egan_nivel1_fuerte.png</file>
+        <file>sprites/egan_nivel1_pajara.png</file>
+        <file>sprites/granizo.png</file>
+        <file>sprites/guitarra.png</file>
+        <file>sprites/rival_gregario.png</file>
+        <file>sprites/rival_normal.png</file>
+        <file>sprites/rival_veloz.png</file>
+        <file>sprites/roca.png</file>
+        <file>sprites/aficionado.png</file>
+        <file>sprites/bidon.png</file>
+        <file>sprites/egan_defensor.png</file>
+        <file>sprites/fondo.png</file>
     </qresource>
 </RCC>
