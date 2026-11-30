@@ -24,13 +24,11 @@ LogicaNivel2::LogicaNivel2(int vidas, const std::string &archivoQ, unsigned semi
 
     using T = TipoRival;
     oleadas = {
-        {5.0,  {T::NORMAL, T::NORMAL}},
-        {25.0, {T::NORMAL, T::NORMAL, T::VELOZ}},
-        {45.0, {T::NORMAL, T::VELOZ, T::GREGARIO, T::NORMAL}},
-        {65.0, {T::VELOZ, T::GREGARIO, T::NORMAL, T::VELOZ, T::GREGARIO}},
-        {80.0, {T::GREGARIO, T::VELOZ, T::VELOZ, T::NORMAL, T::GREGARIO, T::VELOZ}}
+                {1.0, {T::NORMAL, T::VELOZ}},
+                {5.0, {T::VELOZ, T::NORMAL}},
+                {8.0, {T::VELOZ, T::GREGARIO}}
     };
-    eventosObjetos = { {12.0, false}, {32.0, false}, {40.0, true}, {52.0, false}, {72.0, false} };
+    eventosObjetos = { {2.0, false}, {4.0, true}, {9.0, false} };
 
     if (!this->archivoQ.empty()) {
         try {

@@ -20,7 +20,6 @@ public:
 
     Rival *enviarRival(const EganDefensor &egan, TipoRival tipo);
 
-    // Aprende: el rival terminó su recorrido (cruzó la línea o fue detenido)
     void rivalTerminado(int idRival, bool cruzoLinea);
 
     void guardar(const std::string &ruta) const;

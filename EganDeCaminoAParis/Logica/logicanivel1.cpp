@@ -13,7 +13,7 @@ LogicaNivel1::LogicaNivel1(Dificultad dificultad, unsigned semilla)
     estado(EstadoNivel::JUGANDO),
     tiempo(0),
     tiempoFinal(0),
-    tiemposLluvia{15.0, 30.0, 45.0, 60.0, 75.0, 90.0, 105.0},
+    tiemposLluvia{3.0, 8.0},
     siguienteLluvia(0),
     granizosPendientes(0),
     temporizadorGranizo(0),
@@ -28,26 +28,19 @@ LogicaNivel1::LogicaNivel1(Dificultad dificultad, unsigned semilla)
 
 void LogicaNivel1::construirTerreno()
 {
-    terreno.agregarSegmento(30, 2);
-    terreno.agregarSegmento(30, 4);
-    terreno.agregarSegmento(30, 5);
-    terreno.agregarSegmento(30, 8);
-    terreno.agregarSegmento(30, 10);
-    terreno.agregarSegmento(30, 7);
-    terreno.agregarSegmento(30, 9);
-    terreno.agregarSegmento(30, 3);
-    terreno.agregarSegmento(15, 6);
-    terreno.agregarSegmento(5, 5);
+    terreno.agregarSegmento(10, 2);
+    terreno.agregarSegmento(8, 3);
+    terreno.agregarSegmento(7, 3);
 }
 
 void LogicaNivel1::construirColeccionables()
 {
-    const double xBidones[] = {30, 70, 110, 150, 190, 230};
-    const int carrilesBidones[] = {1, 3, 2, 1, 3, 2};
-    for (int i = 0; i < 6; ++i)
+    const double xBidones[] = {6, 13, 20};
+    const int carrilesBidones[] = {1, 3, 2};
+    for (int i = 0; i < 3; ++i)
         coleccionables.agregar(new Bidon(xBidones[i], carrilesBidones[i]));
 
-    coleccionables.agregar(new Guitarra(40, 3));
+    coleccionables.agregar(new Guitarra(10, 3));
 }
 
 void LogicaNivel1::actualizar(double dt)

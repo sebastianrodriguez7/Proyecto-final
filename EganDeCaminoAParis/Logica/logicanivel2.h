@@ -18,7 +18,7 @@ class LogicaNivel2
 {
 public:
     static constexpr int NUM_CARRILES = 5;
-    static constexpr double DURACION = 90.0;
+    static constexpr double DURACION = 15.0;
     static constexpr double RADIO_IMPACTO = 3.0;
     static constexpr double RADIO_CONTACTO = 1.0;
 
